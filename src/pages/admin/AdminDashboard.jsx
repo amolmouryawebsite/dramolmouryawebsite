@@ -567,7 +567,6 @@ export default function AdminDashboard() {
                   <th className="py-3 px-4 text-sm font-bold text-slate-500 uppercase tracking-wider">Contact</th>
                   <th className="py-3 px-4 text-sm font-bold text-slate-500 uppercase tracking-wider">Course</th>
                   <th className="py-3 px-4 text-sm font-bold text-slate-500 uppercase tracking-wider">Statuses</th>
-                  <th className="py-3 px-4 text-sm font-bold text-slate-500 uppercase tracking-wider">Payment ID</th>
                 </tr>
               </thead>
               <tbody>
@@ -603,9 +602,6 @@ export default function AdminDashboard() {
                             {reg.attendance_status || 'NOT_ATTENDED'}
                           </span></span>
                         </div>
-                      </td>
-                      <td className="py-3 px-4 text-slate-600 font-mono text-xs">
-                        {reg.razorpay_payment_id || '-'}
                       </td>
                     </tr>
                   ))

@@ -11,6 +11,7 @@ export default function WorkshopGallery({ galleryImages }) {
               <img 
                 src={imgUrl} 
                 alt="Workshop Attendees" 
+                loading="lazy"
                 className="w-full h-full object-cover hover:scale-110 transition-transform duration-500 cursor-pointer"
               />
             </div>

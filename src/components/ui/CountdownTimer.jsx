@@ -10,8 +10,8 @@ export default function CountdownTimer({ targetDate }) {
     const target = +new Date(targetDate);
     const difference = target - now;
     
-    // 3 hours in milliseconds
-    const threeHours = 3 * 60 * 60 * 1000;
+    // 3.5 hours in milliseconds
+    const threeHours = 3.5 * 60 * 60 * 1000;
 
     if (difference > 0) {
       return {

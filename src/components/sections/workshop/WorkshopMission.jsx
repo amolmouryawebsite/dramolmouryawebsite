@@ -43,21 +43,21 @@ export default function WorkshopMission({ missionImages }) {
           </div>
 
           {/* Masonry Images Side */}
-          <div className="grid grid-cols-2 gap-4 h-[600px]">
-            <div className="flex flex-col gap-4 pt-12">
-              <Reveal delay={200} className="flex-1">
-                <img src={missionImages[0]} alt="Dr Amol Seminars" className="w-full h-full object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col gap-4 pt-8 md:pt-12">
+              <Reveal delay={200}>
+                <img src={missionImages[0]} alt="Dr Amol Seminars" loading="lazy" className="w-full aspect-square object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
-              <Reveal delay={300} className="flex-1">
-                <img src={missionImages[1]} alt="Dr Amol Awards" className="w-full h-full object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+              <Reveal delay={300}>
+                <img src={missionImages[1]} alt="Dr Amol Awards" loading="lazy" className="w-full aspect-[3/4] object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
             </div>
-            <div className="flex flex-col gap-4 pb-12">
-              <Reveal delay={400} className="flex-1">
-                <img src={missionImages[2]} alt="Dr Amol Coaching" className="w-full h-full object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+            <div className="flex flex-col gap-4 pb-8 md:pb-12">
+              <Reveal delay={400}>
+                <img src={missionImages[2]} alt="Dr Amol Coaching" loading="lazy" className="w-full aspect-[3/4] object-cover object-left rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
-              <Reveal delay={500} className="flex-1">
-                <img src={missionImages[3]} alt="Dr Amol Stage" className="w-full h-full object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+              <Reveal delay={500}>
+                <img src={missionImages[3]} alt="Dr Amol Stage" loading="lazy" className="w-full aspect-square object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
             </div>
           </div>

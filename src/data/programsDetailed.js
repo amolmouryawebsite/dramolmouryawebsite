@@ -7,8 +7,8 @@ export const detailedPrograms = [
     whoIsFor: "Real Estate Agents, Brokers, Channel Partners, and Freshers or Real Estate Enthusiasts.",
     image: "/images/Rgc-Champions-Launchpad-Banner-1024x1024.png",
     primaryCta: {
-      label: "Register For Next Batch",
-      href: "/workshop"
+      label: "Enquire Now",
+      action: "enquire"
     },
     modules: [
       {

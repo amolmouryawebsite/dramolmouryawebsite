@@ -1,6 +1,6 @@
-import { reviewsPageData } from "../../../data/reviews";
 import SectionHeading from "../../ui/SectionHeading";
 import ReviewVideoCard from "./ReviewVideoCard";
+import { reviewsPageData } from "../../../data/reviews";
 
 export default function ReviewsGrid() {
   return (

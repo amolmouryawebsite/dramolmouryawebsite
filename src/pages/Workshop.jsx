@@ -99,7 +99,7 @@ const mustEnroll = [
 const faqData = [
   { question: "Is this workshop suitable for beginners or is it more advanced?", answer: "Yes, it is perfectly suitable for beginners! As mentioned earlier, even if you are a fresher, you will learn the exact step-by-step roadmap to start your real estate journey." },
   { question: "What topics will be covered during the workshop?", answer: "We will cover pull marketing, avoiding the biggest mistakes realtors make, building a strong action plan, and strategies to generate high-quality leads consistently." },
-  { question: "Will there be any additional costs or hidden charges associated with attending the workshop?", answer: "No! Your registration fee covers the complete 3-hour live workshop. There are absolutely no hidden charges." },
+  { question: "Will there be any additional costs or hidden charges associated with attending the workshop?", answer: "No! Your registration fee covers the complete 3.5-hour live workshop. There are absolutely no hidden charges." },
   { question: "Is there any prior knowledge or qualifications required to attend the workshop?", answer: "None at all. Whether you have zero experience or are already working in the industry, the strategies taught are easy to understand and implement." },
   { question: "Will there be any opportunities to ask questions during the workshop?", answer: "Yes, we encourage interaction. There will be dedicated Q&A segments where you can get your specific doubts clarified directly by Dr. Amol." },
   { question: "What kind of support or resources will be provided after the workshop for further learning and development in real estate?", answer: "You will receive actionable frameworks and worksheets during the session, plus information on how to join our advanced mentorship programs if you choose to take the next step." },
@@ -150,18 +150,25 @@ export default function Workshop() {
   
   if (workshopDate) {
     const startDate = new Date(workshopDate);
-    formattedDate = startDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
-    const startTimeStr = startDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-    const endTimeStr = endDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-    formattedTime = `${startTimeStr} - ${endTimeStr} IST`;
+    const endDate = new Date(startDate.getTime() + 3.5 * 60 * 60 * 1000);
+    const now = new Date();
+    
+    if (now > endDate) {
+      formattedDate = "Date to be announced";
+      formattedTime = "Time to be announced";
+    } else {
+      formattedDate = startDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      const startTimeStr = startDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      const endTimeStr = endDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      formattedTime = `${startTimeStr} - ${endTimeStr} IST`;
+    }
   }
 
   return (
     <div className="bg-white min-h-screen text-slate-900 font-sans selection:bg-blue-600/20">
       <Helmet>
         <title>Offline Real Estate Workshop | Dr. Amol Mourya</title>
-        <meta name="description" content="Join Dr. Amol Mourya live for a 3-hour offline workshop to master the 3 pillars of real estate success." />
+        <meta name="description" content="Join Dr. Amol Mourya live for a 3.5-hour offline workshop to master the 3 pillars of real estate success." />
       </Helmet>
 
       <WorkshopHero 

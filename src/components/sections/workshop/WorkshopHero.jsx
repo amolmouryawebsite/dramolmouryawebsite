@@ -42,7 +42,7 @@ export default function WorkshopHero({
             <div className="inline-flex flex-col md:flex-row items-center gap-4 md:gap-8 bg-white border-2 border-slate-100 shadow-xl shadow-blue-900/5 rounded-2xl px-8 py-6 mb-10 transform -rotate-1 hover:rotate-0 transition-transform duration-300">
               <div className="flex flex-col items-center md:items-start">
                 <span className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-1">Duration</span>
-                <span className="text-xl font-bold text-slate-800">3-Hour Workshop</span>
+                <span className="text-xl font-bold text-slate-800">3.5-Hour Workshop</span>
               </div>
               <div className="hidden md:block w-px h-12 bg-slate-200"></div>
               <div className="flex flex-col items-center md:items-start">
@@ -60,7 +60,7 @@ export default function WorkshopHero({
           {/* Value Proposition */}
           <Reveal delay={0.3}>
             <p className="text-xl md:text-2xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed">
-              Join Dr. Amol Mourya live for 3 hours and learn the <strong className="text-slate-900 font-bold">3-Step System</strong> to start attracting quality clients and move towards making <strong className="text-blue-600 font-bold">₹1 Lakh to ₹5 Lakh per month</strong> without any office or employee in Real Estate.
+              Join Dr. Amol Mourya live for 3.5 hours and learn the <strong className="text-slate-900 font-bold">3-Step System</strong> to start attracting quality clients and move towards making <strong className="text-blue-600 font-bold">₹1 Lakh to ₹5 Lakh per month</strong> without any office or employee in Real Estate.
             </p>
           </Reveal>
 
