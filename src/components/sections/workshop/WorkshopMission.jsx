@@ -10,8 +10,8 @@ export default function WorkshopMission({ missionImages }) {
           <Reveal>
             <h2 className="text-sm font-bold text-blue-600 tracking-widest uppercase mb-4">My Big Mission</h2>
             <p className="text-3xl md:text-5xl font-black text-slate-900 leading-tight">
-              To Empower <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">1 Lakh</span> Real Estate Entrepreneurs, 
-              Create <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">1 Cr+</span> Jobs, and Save the lives of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">25 Lakh</span> Labours.
+              To Empower <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">1 Lakh</span> Real Estate Entrepreneurs, 
+              Create <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">1 Cr+</span> Jobs, and Save the lives of <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">25 Lakh</span> Labours.
             </p>
           </Reveal>
         </div>
@@ -49,12 +49,12 @@ export default function WorkshopMission({ missionImages }) {
                 <img src={missionImages[0]} alt="Dr Amol Seminars" loading="lazy" className="w-full aspect-square object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
               <Reveal delay={300}>
-                <img src={missionImages[1]} alt="Dr Amol Awards" loading="lazy" className="w-full aspect-[3/4] object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+                <img src={missionImages[1]} alt="Dr Amol Awards" loading="lazy" className="w-full aspect-3/4 object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
             </div>
             <div className="flex flex-col gap-4 pb-8 md:pb-12">
               <Reveal delay={400}>
-                <img src={missionImages[2]} alt="Dr Amol Coaching" loading="lazy" className="w-full aspect-[3/4] object-cover object-left rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+                <img src={missionImages[2]} alt="Dr Amol Coaching" loading="lazy" className="w-full aspect-3/4 object-cover object-left rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />
               </Reveal>
               <Reveal delay={500}>
                 <img src={missionImages[3]} alt="Dr Amol Stage" loading="lazy" className="w-full aspect-square object-cover rounded-3xl shadow-lg hover:scale-[1.02] transition-transform duration-500" />

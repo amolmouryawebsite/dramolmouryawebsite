@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Sparkles, Clock, MessageSquare, CheckCircle2 } from "lucide-react";
 import { contact } from "../data/site";
 import { Reveal } from "../components/Reveal";
 import ContactForm from "../components/ContactForm";
@@ -31,40 +31,95 @@ const Linkedin = (props) => (
   </svg>
 );
 
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
+import { contactSchemas } from "../data/seoSchemas";
 
 export default function Contact() {
   return (
     <main className="bg-background pb-16 sm:pb-24">
-      <Helmet>
-        <title>Contact Us | Dr. Amol Mourya</title>
-        <meta name="description" content="Get in touch with Dr. Amol Mourya's team to accelerate your real estate growth journey." />
-      </Helmet>
+      <SEO
+        title="Contact Dr. Amol Mourya | Advisory Desk & Nagpur HQ"
+        description="Connect with Dr. Amol Mourya's advisory team. Visit our headquarters at Anandam Business Centre, Nagpur, or call +91 8767538186 for program enquiries."
+        canonical="/contact"
+        schema={contactSchemas}
+      />
       {/* Header Section */}
-      <section className="relative w-full overflow-hidden bg-ink pt-32 pb-16 sm:pt-40 sm:pb-24">
+      <section className="relative w-full overflow-hidden bg-ink pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28 text-white">
+        {/* Ambient Lighting Gradients */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold opacity-10 blur-[100px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/15 opacity-70 blur-[130px]"
         />
-        <div className="relative z-20 mx-auto w-full max-w-7xl px-6 text-center md:px-12">
-          <Reveal>
-            <span className="eyebrow block text-gold-soft mb-4">Get in Touch</span>
-            <h1 className="mb-6 font-display text-4xl leading-tight text-white md:text-5xl lg:text-6xl">
-              Ready to grow your real estate business?
+        <div 
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-1/4 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[140px] opacity-60"
+        />
+        <div 
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-0 w-[400px] h-[400px] bg-gold/10 rounded-full blur-[130px] opacity-50"
+        />
+
+        <div className="relative z-20 mx-auto w-full max-w-5xl px-5 sm:px-6 text-center lg:px-12">
+          <Reveal delay={0}>
+            {/* Prestigious Eyebrow Pill */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 border border-gold/30 text-gold-soft mb-6 backdrop-blur-md shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-gold animate-pulse" />
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d8b56a]">
+                Get in Touch
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-gold/60" />
+              <span className="text-[10px] font-bold text-white/70 uppercase tracking-widest flex items-center gap-1">
+                <Clock className="w-3 h-3 text-gold" />
+                24h Advisory Response
+              </span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            {/* Display Headline */}
+            <h1 className="mb-6 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] text-white tracking-tight">
+              Ready to grow your <span className="text-gold-gradient drop-shadow-sm">real estate business?</span>
             </h1>
-            <p className="mx-auto max-w-2xl text-lg font-light text-white/80 md:text-xl">
+          </Reveal>
+
+          <Reveal delay={200}>
+            {/* Subtitle */}
+            <p className="mx-auto max-w-3xl text-base sm:text-lg md:text-xl font-light text-white/85 leading-relaxed mb-8 sm:mb-10">
               We're here to help. Reach out to our team today to discover how our coaching and systems can transform your results.
             </p>
+
+            {/* Quick Reassurance Trust Chips */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] border border-white/10 text-white/90 backdrop-blur-xs font-semibold">
+                <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
+                Direct Advisory Evaluation
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] border border-white/10 text-white/90 backdrop-blur-xs font-semibold">
+                <MessageSquare className="w-3.5 h-3.5 text-gold" />
+                Confidential Consultation
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.06] border border-white/10 text-white/90 backdrop-blur-xs font-semibold">
+                <Clock className="w-3.5 h-3.5 text-gold" />
+                Prompt & Dedicated Team Call
+              </span>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Contact Details & Map Section */}
+      {/* Contact Details & Form Section */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           
-          {/* Direct Contact Info */}
-          <div className="flex flex-col justify-center">
+          {/* Contact Form - Shown first on mobile (order-1), second on desktop (lg:order-2) */}
+          <div className="w-full order-1 lg:order-2">
+            <Reveal delay={100}>
+              <ContactForm theme="light" source="Contact Page" />
+            </Reveal>
+          </div>
+
+          {/* Direct Contact Info - Shown after form on mobile (order-2), first on desktop (lg:order-1) */}
+          <div className="flex flex-col justify-center order-2 lg:order-1">
             <Reveal>
               <h2 className="mb-8 font-display text-3xl font-medium text-foreground sm:text-4xl">
                 Contact Information
@@ -139,20 +194,13 @@ export default function Contact() {
             </Reveal>
           </div>
 
-          {/* Contact Form */}
-          <div className="w-full">
-            <Reveal delay={200}>
-              <ContactForm theme="light" />
-            </Reveal>
-          </div>
-
         </div>
       </section>
 
       {/* Location Map Section */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
         <Reveal>
-          <div className="h-[400px] w-full overflow-hidden rounded-3xl shadow-soft">
+          <div className="h-100 w-full overflow-hidden rounded-3xl shadow-soft">
             <iframe
               src="https://maps.google.com/maps?q=Anandam%20Business%20Centre,%20Ganeshpeth%20Colony,%20Nagpur&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"

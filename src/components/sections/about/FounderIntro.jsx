@@ -9,7 +9,7 @@ export default function FounderIntro() {
         
         {/* Mobile Image First */}
         <Reveal delay={100} className="w-full">
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lift border border-white/10 bg-white/5">
+          <div className="relative aspect-4/5 rounded-2xl overflow-hidden shadow-lift border border-white/10 bg-white/5">
             <img 
               src={portraitImg} 
               alt="Dr. Amol Mourya Portrait" 

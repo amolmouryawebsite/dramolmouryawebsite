@@ -17,7 +17,7 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <section id="reviews" className="bg-secondary py-16 sm:py-24">
+    <section id="reviews" className="bg-secondary py-12 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading eyebrow="What Students Say" title="Voices from the field" align="center" />
 
@@ -30,18 +30,18 @@ export default function Testimonials() {
             const i = Math.round(el.scrollLeft / (el.clientWidth * 0.86));
             if (i !== index) setIndex(Math.min(i, testimonials.length - 1));
           }}
-          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible"
+          className="no-scrollbar mt-8 sm:mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible"
         >
           {testimonials.map((t) => (
             <figure
               key={t.name}
-              className="w-[86%] shrink-0 snap-center rounded-2xl border border-border bg-card p-6 shadow-soft sm:w-[60%] lg:w-auto"
+              className="w-[88%] shrink-0 snap-center rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-soft sm:w-[60%] lg:w-auto"
             >
-              <Quote className="h-7 w-7 text-accent" aria-hidden="true" />
-              <blockquote className="mt-4 leading-relaxed text-ink">{t.quote}</blockquote>
-              <figcaption className="mt-5 border-t border-border pt-4">
-                <span className="block font-semibold text-ink">{t.name}</span>
-                <span className="text-sm text-muted-foreground">{t.location}</span>
+              <Quote className="h-6 w-6 sm:h-7 sm:w-7 text-accent" aria-hidden="true" />
+              <blockquote className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-ink">{t.quote}</blockquote>
+              <figcaption className="mt-4 sm:mt-5 border-t border-border pt-3.5 sm:pt-4">
+                <span className="block text-sm sm:text-base font-semibold text-ink">{t.name}</span>
+                <span className="text-xs sm:text-sm text-muted-foreground">{t.location}</span>
               </figcaption>
             </figure>
           ))}

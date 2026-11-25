@@ -3,7 +3,7 @@ import { Play, Quote } from "lucide-react";
 import { Reveal } from "../../Reveal";
 import VideoModal from "./VideoModal";
 
-export default function ReviewVideoCard({ review, index = 0, featured = false }) {
+export default function ReviewVideoCard({ review, index = 0 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const hasVideo = Boolean(review.videoUrl);
 

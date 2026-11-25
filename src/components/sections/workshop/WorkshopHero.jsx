@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { Sparkles, ArrowRight } from "lucide-react";
 import { Reveal } from "../../Reveal";
 import CountdownTimer from "../../ui/CountdownTimer";
 
@@ -6,15 +8,14 @@ export default function WorkshopHero({
   formattedDate, 
   formattedTime, 
   workshopDate,
-  onWaitlistClick 
 }) {
   return (
     <>
-      <section className="relative pt-32 pb-24 px-6 overflow-hidden bg-gradient-to-b from-slate-50 to-white">
+      <section className="relative pt-32 pb-24 px-6 overflow-hidden bg-linear-to-b from-slate-50 to-white">
         
         {/* Subtle Background Pattern/Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] opacity-30 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full blur-3xl opacity-20"></div>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-250 h-125 opacity-30 pointer-events-none">
+          <div className="absolute inset-0 bg-linear-to-r from-blue-400 to-indigo-500 rounded-full blur-3xl opacity-20"></div>
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -32,8 +33,8 @@ export default function WorkshopHero({
           {/* Main Headline */}
           <Reveal delay={0.1}>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-slate-900 mb-8 leading-[1.1]">
-              REAL ESTATE OFFLINE <br className="hidden md:block"/> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">WORKSHOP</span>
+              REAL ESTATE ONLINE <br className="hidden md:block"/> 
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">WORKSHOP</span>
             </h1>
           </Reveal>
 
@@ -67,21 +68,29 @@ export default function WorkshopHero({
           {/* Primary CTA */}
           <Reveal delay={0.4}>
             <div className="flex flex-col items-center justify-center">
-              <button 
-                onClick={onWaitlistClick}
-                className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-black text-white uppercase tracking-widest transition-all duration-300 bg-blue-600 hover:bg-blue-700 rounded-xl shadow-[0_0_40px_rgba(37,99,235,0.4)] hover:shadow-[0_0_60px_rgba(37,99,235,0.6)] hover:-translate-y-1 overflow-hidden"
+              <Link 
+                to="/contact"
+                className="group relative inline-flex items-center justify-center gap-3 px-10 py-5 text-base sm:text-lg font-black text-white uppercase tracking-wider transition-all duration-300 bg-linear-to-r from-blue-600 via-indigo-600 to-blue-600 bg-size-[200%_auto] hover:bg-position-[right_center] rounded-2xl shadow-[0_10px_35px_rgba(37,99,235,0.45)] hover:shadow-[0_16px_50px_rgba(37,99,235,0.7)] hover:-translate-y-1 active:scale-[0.98] overflow-hidden"
               >
-                <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-[shine_1.5s_ease-in-out]"></div>
-                <span>Reserve My Seat</span>
-                <svg className="w-6 h-6 ml-3 transform group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
+                {/* Ambient Breathing Aura */}
+                <span 
+                  aria-hidden="true" 
+                  className="absolute -inset-1 rounded-2xl bg-linear-to-r from-blue-500 via-indigo-400 to-blue-600 blur-lg opacity-60 group-hover:opacity-100 transition-opacity duration-300 -z-10 animate-pulse" 
+                />
+                {/* Continuous Shimmer Light Beam */}
+                <span 
+                  aria-hidden="true" 
+                  className="absolute inset-0 w-[200%] h-full bg-linear-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmerSweep_3.5s_infinite_ease-in-out] pointer-events-none" 
+                />
+                <Sparkles className="w-5 h-5 text-blue-200 shrink-0 group-hover:rotate-45 transition-transform duration-500 relative z-10" />
+                <span className="relative z-10 tracking-wider font-black">Contact Us</span>
+                <ArrowRight className="w-5 h-5 text-white shrink-0 transition-transform duration-300 group-hover:translate-x-1.5 relative z-10" />
+              </Link>
               <p className="mt-4 text-sm font-medium text-slate-500 flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
-                Secure Checkout • Limited Seats Available
+                Connect With Us Directly For Workshop Registration & Inquiries
               </p>
             </div>
           </Reveal>

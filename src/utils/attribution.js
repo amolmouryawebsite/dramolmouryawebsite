@@ -9,16 +9,6 @@ export function initAttributionTracking() {
   // If there's no utm_source, we don't overwrite existing attribution data.
   // We only set/update attribution if a valid UTM source is explicitly provided in the URL.
   if (utmSource) {
-    const isMetaAd = utmSource === 'meta' || utmSource === 'facebook' || utmSource === 'instagram' || utmSource === 'fb' || utmSource === 'ig';
-    
-    // We strictly identify it as a META_AD if the campaign explicitly indicates paid social
-    // or if utm_source specifically is set to 'meta'.
-    // Otherwise, ordinary social sharing falls back to WEBSITE unless proven to be an ad.
-    // However, the rule is: "If utm_source=meta (or facebook/instagram), set acquisition_source = META_AD, otherwise WEBSITE."
-    // Wait, the explicit instruction was: 
-    // "Only classify a visitor as META_AD when explicit campaign attribution exists. 
-    // Preferred detection: utm_source=meta AND/OR an explicitly configured Meta paid-social attribution pattern."
-    
     const utmMedium = urlParams.get('utm_medium')?.toLowerCase();
     
     let acquisitionSource = 'WEBSITE';
@@ -53,23 +43,33 @@ export function initAttributionTracking() {
 }
 
 export function getAttributionData() {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined') return {};
   
   const data = localStorage.getItem('rgc_attribution');
   if (data) {
     try {
-      return JSON.parse(data);
-    } catch (e) {
-      return null;
+      const parsed = JSON.parse(data);
+      return {
+        acquisition_source: parsed.acquisition_source || 'WEBSITE',
+        utm_source: parsed.utm_source || null,
+        utm_medium: parsed.utm_medium || null,
+        utm_campaign: parsed.utm_campaign || null,
+        utm_content: parsed.utm_content || null,
+        landing_page: parsed.landing_page || null,
+      };
+    } catch {
+      return {};
     }
   }
   
   return {
     acquisition_source: 'WEBSITE',
-    utm_source: '',
-    utm_medium: '',
-    utm_campaign: '',
-    utm_content: '',
+    utm_source: null,
+    utm_medium: null,
+    utm_campaign: null,
+    utm_content: null,
     landing_page: window.location.pathname,
   };
 }
+
+export const getAttribution = getAttributionData;

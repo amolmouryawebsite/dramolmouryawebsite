@@ -1,0 +1,43 @@
+# Dependencies & Machine-Generated Lockfiles
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build Outputs & Binary Archives
+dist/
+dist-ssr/
+*.zip
+*.tar.gz
+
+# Scratch & Temporary Testing Files
+scratch/
+*.log
+*.tmp
+
+# Database Dumps, Backups & Audit Artifacts
+*_audit*.json
+pre_cleanup_backup.json
+post_audit*.json
+audit_logs.json
+audit_output.json
+registrations.json
+waitlist.json
+*.sql
+openapi.json
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & OS Metadata
+.DS_Store
+.idea/
+.vscode/
+
+# Media & Binary Assets
+public/images/
+src/assets/images/
+
+.archive/

@@ -1,23 +1,34 @@
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from "react-router-dom";
 import { useEffect, Suspense, lazy } from "react";
 import { initAttributionTracking } from "./utils/attribution";
+import { prefetchAllRoutes } from "./utils/prefetch";
 import { HelmetProvider } from "react-helmet-async";
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import FloatingWhatsApp from './components/FloatingWhatsApp'
+import Home from './pages/Home'
 
-const Home = lazy(() => import("./pages/Home"));
-const About = lazy(() => import("./pages/About"));
-const Programs = lazy(() => import("./pages/Programs"));
-const Reviews = lazy(() => import("./pages/Reviews"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Workshop = lazy(() => import("./pages/Workshop"));
+// Network resilience: retry lazy import once if a slow mobile connection momentarily drops
+const lazyRetry = (importFn) =>
+  lazy(async () => {
+    try {
+      return await importFn();
+    } catch {
+      // Automatic retry after 1s for slow mobile networks
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      return await importFn();
+    }
+  });
 
-const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
-const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const About = lazyRetry(() => import("./pages/About"));
+const Programs = lazyRetry(() => import("./pages/Programs"));
+const Reviews = lazyRetry(() => import("./pages/Reviews"));
+const Contact = lazyRetry(() => import("./pages/Contact"));
+const Workshop = lazyRetry(() => import("./pages/Workshop"));
 
 function ScrollToAnchor() {
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -29,7 +40,14 @@ function ScrollToAnchor() {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [hash, useLocation().pathname]);
+
+    // Google Analytics 4: Client-side route transition tracking
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('config', 'G-1PQEMSKQYW', {
+        page_path: pathname + (hash || ''),
+      });
+    }
+  }, [hash, pathname]);
 
   return null;
 }
@@ -40,25 +58,32 @@ function PublicLayout() {
       <Navbar />
       <Outlet />
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }
 
 const LoadingFallback = () => (
-  <div className="min-h-screen w-full flex items-center justify-center bg-background">
-    <div className="flex flex-col items-center">
-      <svg className="animate-spin h-10 w-10 text-blue-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      <p className="text-slate-500 font-medium">Loading...</p>
-    </div>
+  <div className="fixed inset-x-0 top-0 z-[9999] h-1 overflow-hidden bg-transparent pointer-events-none" aria-hidden="true">
+    <div className="h-full w-full bg-linear-to-r from-gold/0 via-gold to-gold/0 animate-pulse" />
   </div>
 );
 
 function App() {
   useEffect(() => {
     initAttributionTracking();
+
+    // Warm up and prefetch all secondary route chunks during browser idle time
+    if (typeof window !== "undefined") {
+      const runPrefetch = () => {
+        prefetchAllRoutes();
+      };
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(runPrefetch, { timeout: 1500 });
+      } else {
+        setTimeout(runPrefetch, 800);
+      }
+    }
   }, []);
 
   return (
@@ -72,14 +97,21 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about/*" element={<About />} />
                 <Route path="/programs/*" element={<Programs />} />
+                <Route path="/services/*" element={<Navigate to="/programs" replace />} />
+                <Route path="/courses/*" element={<Navigate to="/programs" replace />} />
+                <Route path="/contact-us/*" element={<Navigate to="/contact" replace />} />
+                <Route path="/contact us/*" element={<Navigate to="/contact" replace />} />
+                <Route path="/contact%20us/*" element={<Navigate to="/contact" replace />} />
+                <Route path="/contact-details/*" element={<Navigate to="/contact" replace />} />
+                <Route path="/contact details/*" element={<Navigate to="/contact" replace />} />
+                <Route path="/contact%20details/*" element={<Navigate to="/contact" replace />} />
+                <Route path="/about-us/*" element={<Navigate to="/about" replace />} />
+                <Route path="/about us/*" element={<Navigate to="/about" replace />} />
                 <Route path="/reviews/*" element={<Reviews />} />
                 <Route path="/contact/*" element={<Contact />} />
                 <Route path="/workshop" element={<Workshop />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
-              
-              <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
             </Routes>
           </Suspense>
         </div>

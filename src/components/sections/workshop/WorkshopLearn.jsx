@@ -8,7 +8,7 @@ export default function WorkshopLearn() {
         <div className="text-center mb-16 md:mb-24">
           <Reveal>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-4">
-              What You Will Learn In <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">3 Hrs?</span>
+              What You Will Learn In <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">3 Hrs?</span>
             </h2>
           </Reveal>
         </div>
@@ -19,14 +19,14 @@ export default function WorkshopLearn() {
           <div className="lg:col-span-5 order-2 lg:order-1 relative">
             <Reveal delay={0.2}>
               <div className="relative z-10 max-w-md mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-b from-blue-400 to-blue-600 rounded-full blur-3xl opacity-20 -z-10 transform scale-90"></div>
+                <div className="absolute inset-0 bg-linear-to-b from-blue-400 to-blue-600 rounded-full blur-3xl opacity-20 -z-10 transform scale-90"></div>
                 <img 
                   src="/images/542x770-dr-amol-sir-rfcw3uzw0vscrzvcjknvv7wjlfufr4tntp10rfvwrk.png" 
                   alt="Dr. Amol Mourya" 
                   className="w-full h-auto rounded-3xl shadow-2xl border-4 border-white object-cover"
                   style={{ aspectRatio: "542/770" }}
                 />
-                <div className="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-4 hidden md:flex">
+                <div className="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 items-center gap-4 hidden md:flex">
                   <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-black text-xl">3</div>
                   <div className="text-sm font-bold text-slate-700 leading-tight">Hours of<br/>Pure Value</div>
                 </div>
@@ -40,7 +40,7 @@ export default function WorkshopLearn() {
               
               <Reveal delay={0.1}>
                 <div className="flex gap-6 group">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="text-5xl font-black text-slate-200 group-hover:text-blue-200 transition-colors duration-300">01.</div>
                   </div>
                   <div>
@@ -60,7 +60,7 @@ export default function WorkshopLearn() {
 
               <Reveal delay={0.2}>
                 <div className="flex gap-6 group">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="text-5xl font-black text-slate-200 group-hover:text-blue-200 transition-colors duration-300">02.</div>
                   </div>
                   <div>
@@ -76,7 +76,7 @@ export default function WorkshopLearn() {
 
               <Reveal delay={0.3}>
                 <div className="flex gap-6 group">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="text-5xl font-black text-slate-200 group-hover:text-blue-200 transition-colors duration-300">03.</div>
                   </div>
                   <div>

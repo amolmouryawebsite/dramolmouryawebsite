@@ -30,7 +30,7 @@ export default function SectionHeading({
       {eyebrow ? (
         <p className={eyebrowClasses}>{eyebrow}</p>
       ) : null}
-      <h2 className="mt-3 text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">
+      <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[2.75rem] font-bold leading-tight text-balance">
         {title}
       </h2>
       {intro ? (

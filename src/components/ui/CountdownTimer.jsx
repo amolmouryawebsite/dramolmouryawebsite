@@ -1,11 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { Reveal } from '../Reveal';
 
-export default function CountdownTimer({ targetDate }) {
-  const [timerState, setTimerState] = useState(calculateTimeLeft());
-  const [mounted, setMounted] = useState(false);
+const emptySubscribe = () => () => {};
 
-  function calculateTimeLeft() {
+export default function CountdownTimer({ targetDate }) {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  const calculateTimeLeft = useCallback(() => {
     const now = +new Date();
     const target = +new Date(targetDate);
     const difference = target - now;
@@ -28,19 +33,20 @@ export default function CountdownTimer({ targetDate }) {
     } else {
       return { status: 'CONCLUDED', time: { Days: 0, Hours: 0, Minutes: 0, Seconds: 0 } };
     }
-  }
+  }, [targetDate]);
+
+  const [timerState, setTimerState] = useState(() => calculateTimeLeft());
 
   useEffect(() => {
-    setMounted(true);
     const timer = setInterval(() => {
       setTimerState(calculateTimeLeft());
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [targetDate]);
+  }, [calculateTimeLeft]);
 
   // Prevent hydration mismatch by not rendering the time until mounted on client
-  if (!mounted) return null;
+  if (!isClient) return null;
 
   return (
     <section className="relative z-20 px-6 -mt-16 mb-8">
@@ -88,7 +94,7 @@ export default function CountdownTimer({ targetDate }) {
                 Object.keys(timerState.time).map((interval) => (
                   <div key={interval} className="flex flex-col items-center">
                     <div className="w-16 h-16 md:w-20 md:h-20 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-center shadow-inner mb-2">
-                      <span className="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                      <span className="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">
                         {timerState.time[interval].toString().padStart(2, '0')}
                       </span>
                     </div>

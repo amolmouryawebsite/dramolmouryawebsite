@@ -32,78 +32,81 @@ const Linkedin = (props) => (
 );
 
 export default function FinalCta() {
-
   return (
-    <section id="contact" className="surface-ink relative isolate overflow-hidden py-16 sm:py-24">
+    <section id="contact" className="surface-ink relative isolate overflow-hidden py-12 sm:py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold opacity-10 blur-3xl"
       />
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-        <Reveal>
-          <p className="eyebrow text-gold-soft">{finalCta.eyebrow}</p>
-          <h2 className="mt-3 text-3xl leading-tight text-balance text-ink-foreground sm:text-4xl lg:text-5xl">
-            {finalCta.title}
-          </h2>
-          <p className="mt-5 max-w-md leading-relaxed text-ink-foreground/70">{finalCta.text}</p>
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+        <div className="order-2 md:order-1 lg:order-1">
+          <Reveal>
+            <p className="eyebrow text-gold-soft">{finalCta.eyebrow}</p>
+            <h2 className="mt-2 text-2xl font-bold leading-tight text-balance text-ink-foreground sm:text-4xl lg:text-5xl">
+              {finalCta.title}
+            </h2>
+            <p className="mt-3.5 max-w-md text-sm leading-relaxed text-ink-foreground/75 sm:text-base">{finalCta.text}</p>
 
-          <ul className="mt-8 space-y-4 text-sm text-ink-foreground/80">
-            <li className="flex gap-3">
-              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" aria-hidden="true" />
-              <a href={`mailto:${contact.email}`} className="min-w-0 break-words hover:text-gold-soft">
-                {contact.email}
-              </a>
-            </li>
-            <li className="flex gap-3">
-              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" aria-hidden="true" />
-              <span className="flex flex-wrap gap-x-2">
-                {contact.phones.map((p) => (
-                  <a
-                    key={p}
-                    href={`tel:${p.replace(/\s/g, "")}`}
-                    className="hover:text-gold-soft"
-                  >
-                    {p}
-                  </a>
-                ))}
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" aria-hidden="true" />
-              <span className="min-w-0">{contact.address}</span>
-            </li>
-          </ul>
+            <ul className="mt-6 space-y-3.5 text-sm text-ink-foreground/80">
+              <li className="flex gap-3">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" aria-hidden="true" />
+                <a href={`mailto:${contact.email}`} className="min-w-0 break-all hover:text-gold-soft">
+                  {contact.email}
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" aria-hidden="true" />
+                <span className="flex flex-wrap gap-x-2">
+                  {contact.phones.map((p) => (
+                    <a
+                      key={p}
+                      href={`tel:${p.replace(/\s/g, "")}`}
+                      className="hover:text-gold-soft"
+                    >
+                      {p}
+                    </a>
+                  ))}
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-soft" aria-hidden="true" />
+                <span className="min-w-0 text-xs sm:text-sm leading-relaxed">{contact.address}</span>
+              </li>
+            </ul>
 
-          <div className="mt-10">
-            <h3 className="text-sm font-semibold text-ink-foreground">Follow Us</h3>
-            <div className="mt-4 flex gap-4">
-              {contact.social.map((social) => {
-                let Icon;
-                if (social.label.toLowerCase() === 'facebook') Icon = Facebook;
-                else if (social.label.toLowerCase() === 'instagram') Icon = Instagram;
-                else if (social.label.toLowerCase() === 'youtube') Icon = Youtube;
-                else if (social.label.toLowerCase() === 'linkedin') Icon = Linkedin;
-                
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-foreground/5 text-ink-foreground transition-colors hover:bg-gold hover:text-ink"
-                    aria-label={social.label}
-                  >
-                    {Icon && <Icon className="h-5 w-5" />}
-                  </a>
-                );
-              })}
+            <div className="mt-8">
+              <h3 className="text-xs sm:text-sm font-semibold text-ink-foreground">Follow Us</h3>
+              <div className="mt-3 flex gap-3">
+                {contact.social.map((social) => {
+                  let Icon;
+                  if (social.label.toLowerCase() === 'facebook') Icon = Facebook;
+                  else if (social.label.toLowerCase() === 'instagram') Icon = Instagram;
+                  else if (social.label.toLowerCase() === 'youtube') Icon = Youtube;
+                  else if (social.label.toLowerCase() === 'linkedin') Icon = Linkedin;
+                  
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-ink-foreground/10 text-ink-foreground transition-colors hover:bg-gold hover:text-ink active:scale-95"
+                      aria-label={social.label}
+                    >
+                      {Icon && <Icon className="h-5 w-5" />}
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        <Reveal delay={100}>
-          <ContactForm theme="dark" />
-        </Reveal>
+        <div className="order-1 md:order-2 lg:order-2">
+          <Reveal delay={100}>
+            <ContactForm theme="dark" source="Homepage CTA" />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,15 +1,18 @@
 import ProgramsHero from "../components/sections/programs/ProgramsHero";
 import DetailedProgramGrid from "../components/sections/programs/DetailedProgramGrid";
 import ProcessSection from "../components/sections/programs/ProcessSection";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
+import { programsSchemas } from "../data/seoSchemas";
 
 export default function Programs() {
   return (
-    <main className="min-h-screen w-full overflow-x-hidden">
-      <Helmet>
-        <title>Programs | Dr. Amol Mourya</title>
-        <meta name="description" content="Explore Dr. Amol Mourya's comprehensive real estate growth programs, coaching, and consultation systems." />
-      </Helmet>
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#050B14]">
+      <SEO
+        title="Real Estate Coaching Programs & Systems | Dr. Amol Mourya"
+        description="Explore proven real estate growth programs by Dr. Amol Mourya: RGC Champions Launchpad, Mastermind, CEO Coaching, and Corporate System Training."
+        canonical="/programs"
+        schema={programsSchemas}
+      />
       <ProgramsHero />
       <DetailedProgramGrid />
       <ProcessSection />

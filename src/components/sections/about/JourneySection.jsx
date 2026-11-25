@@ -66,7 +66,7 @@ export default function JourneySection() {
   }, []);
 
   return (
-    <section className="py-20 md:py-32 px-6 md:px-12 bg-ink border-t border-white/10 overflow-hidden relative">
+    <section id="journey" className="py-20 md:py-32 px-6 md:px-12 bg-ink border-t border-white/10 overflow-hidden relative scroll-mt-24">
       <div className="max-w-7xl mx-auto flex flex-col items-center mb-16 lg:mb-24 text-center z-10 relative">
         <span className="eyebrow text-gold-soft mb-4 block">
           {aboutJourney.eyebrow}
@@ -79,18 +79,18 @@ export default function JourneySection() {
       <div id="journey-timeline" className="max-w-7xl mx-auto relative pb-12 lg:pb-0">
         
         {/* Background Track Line */}
-        <div className="absolute left-[15px] lg:left-1/2 lg:-translate-x-1/2 top-0 bottom-0 w-[2px] bg-white/5 z-0" />
+        <div className="absolute left-3.75 lg:left-1/2 lg:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-white/5 z-0" />
         
         {/* Animated Fill Line */}
         <div 
-          className="absolute left-[15px] lg:left-1/2 lg:-translate-x-1/2 top-0 bottom-0 w-[2px] bg-[image:var(--gradient-gold)] origin-top z-10 transition-transform duration-300 ease-out"
+          className="absolute left-3.75 lg:left-1/2 lg:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-[image:var(--gradient-gold)] origin-top z-10 transition-transform duration-300 ease-out"
           style={{ transform: `scaleY(${scrollProgress})` }}
         />
 
         <div className="flex flex-col relative z-20">
           {journeyMilestones.map((item, index) => (
             <JourneyMilestone 
-              key={index} 
+              key={item.year || index} 
               item={item} 
               index={index} 
               isLast={index === journeyMilestones.length - 1} 

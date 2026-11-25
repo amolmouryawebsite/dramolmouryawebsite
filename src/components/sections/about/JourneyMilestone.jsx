@@ -70,7 +70,7 @@ export default function JourneyMilestone({ item, index, isLast }) {
         }`}
       >
         <div className={`relative w-full rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden shadow-soft border border-white/10 bg-ink-soft ${
-          isLast ? "aspect-[4/5] lg:aspect-square" : "aspect-[4/3] lg:aspect-[4/3]"
+          isLast ? "aspect-4/5 lg:aspect-square" : "aspect-4/3 lg:aspect-4/3"
         }`}>
           <div className={`absolute inset-0 bg-ink/40 z-10 transition-opacity duration-700 ${
             isInView ? "opacity-0" : "opacity-100"

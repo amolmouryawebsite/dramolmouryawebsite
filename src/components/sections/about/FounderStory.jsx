@@ -10,7 +10,7 @@ export default function FounderStory() {
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         
         <Reveal className="w-full max-w-4xl mb-12">
-          <div className="aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl md:rounded-[2rem] overflow-hidden shadow-lift bg-muted">
+          <div className="aspect-video md:aspect-21/9 w-full rounded-2xl md:rounded-4xl overflow-hidden shadow-lift bg-muted">
             <img 
               src={editorialImg} 
               alt="Dr. Amol Mourya interacting with audience" 

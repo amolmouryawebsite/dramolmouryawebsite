@@ -3,4 +3,5 @@ Disallow: /admin/
 Disallow: /admin/*
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://dramolmourya.com/sitemap.xml
+

@@ -5,7 +5,7 @@ const CountUp = CountUpPkg.default || CountUpPkg;
 export default function WorkshopCoach({ coachStats }) {
   return (
     <section className="py-24 px-6 bg-slate-900 text-white relative overflow-hidden">
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-200 h-200 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-16 md:mb-24">
@@ -23,11 +23,11 @@ export default function WorkshopCoach({ coachStats }) {
           <div className="lg:col-span-5 relative">
             <Reveal>
               <div className="relative rounded-3xl overflow-hidden border border-slate-700 bg-slate-800 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10 opacity-80"></div>
+                <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-transparent z-10 opacity-80"></div>
                 <img 
                   src="/images/workshop-coach-photo.jpg" 
                   alt="Dr. Amol Mourya" 
-                  className="w-full aspect-[542/770] object-cover object-[25%_top] relative z-0"
+                  className="w-full aspect-542/770 object-cover object-[25%_top] relative z-0"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
                   <h3 className="text-3xl font-black text-white mb-2">Dr. Amol Mourya</h3>
@@ -43,7 +43,7 @@ export default function WorkshopCoach({ coachStats }) {
               {coachStats.map((stat, index) => (
                 <Reveal key={index} delay={index * 0.05}>
                   <div className="group">
-                    <div className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400 mb-3 group-hover:scale-105 transition-transform origin-left duration-300 inline-block">
+                    <div className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-indigo-400 mb-3 group-hover:scale-105 transition-transform origin-left duration-300 inline-block">
                       <CountUp 
                         end={stat.value} 
                         duration={2.5} 

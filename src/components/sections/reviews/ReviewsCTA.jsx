@@ -1,6 +1,7 @@
 import { reviewsPageData } from "../../../data/reviews";
 import { Reveal } from "../../Reveal";
 import ButtonLink from "../../ui/ButtonLink";
+import { ArrowRight } from "lucide-react";
 
 export default function ReviewsCTA() {
   return (
@@ -15,6 +16,7 @@ export default function ReviewsCTA() {
             className="w-full sm:w-auto text-lg px-12 py-4"
           >
             {reviewsPageData.cta.label}
+            <ArrowRight className="w-5 h-5 ml-1 transition-transform duration-300 group-hover:translate-x-1.5" />
           </ButtonLink>
         </Reveal>
       </div>

@@ -66,15 +66,15 @@ function FooterNavLink({ item }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink-foreground/10 bg-ink py-12 text-ink-foreground sm:py-16">
+    <footer className="border-t border-ink-foreground/10 bg-ink py-10 text-ink-foreground sm:py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <img src={logo} alt="Dr. Amol Mourya" className="h-9 w-auto" loading="lazy" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-foreground/65">
+            <img src={logo} alt="Dr. Amol Mourya" className="h-8 w-auto sm:h-9" loading="lazy" />
+            <p className="mt-3.5 max-w-xs text-xs sm:text-sm leading-relaxed text-ink-foreground/65">
               {footer.blurb}
             </p>
-            <ul className="mt-5 flex gap-3">
+            <ul className="mt-4 flex gap-2.5 sm:gap-3">
               {contact.social.map((s) => {
                 let Icon;
                 if (s.label.toLowerCase() === 'facebook') Icon = Facebook;
@@ -89,7 +89,7 @@ export default function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={s.label}
-                      className="grid h-11 w-11 place-items-center rounded-full border border-ink-foreground/20 transition-colors hover:border-gold hover:text-gold-soft"
+                      className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full border border-ink-foreground/20 transition-colors hover:border-gold hover:text-gold-soft active:scale-95"
                     >
                       {Icon ? <Icon className="h-4.5 w-4.5" aria-hidden="true" /> : <span className="text-xs font-semibold">{s.label.slice(0, 2)}</span>}
                     </a>
@@ -100,23 +100,28 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <h2 className="text-sm font-semibold tracking-wide text-gold-soft">Quick Links</h2>
-            <ul className="mt-4 space-y-3 text-sm text-ink-foreground/70">
+            <h2 className="text-xs sm:text-sm font-semibold tracking-wide text-gold-soft uppercase">Quick Links</h2>
+            <ul className="mt-3 space-y-2.5 text-xs sm:text-sm text-ink-foreground/70">
               {nav.map((n) => (
                 <li key={n.label}>
                   <FooterNavLink item={n} />
                 </li>
               ))}
+              <li>
+                <Link to="/contact" className="hover:text-gold-soft">
+                  Contact Us
+                </Link>
+              </li>
             </ul>
           </nav>
 
           <div>
-            <h2 className="text-sm font-semibold tracking-wide text-gold-soft">Services</h2>
-            <ul className="mt-4 space-y-3 text-sm text-ink-foreground/70">
-              {footer.services.map((s) => (
-                <li key={s}>
-                  <Link to="/programs" className="hover:text-gold-soft transition-colors">
-                    {s}
+            <h2 className="text-xs sm:text-sm font-semibold tracking-wide text-gold-soft uppercase">Our Programs</h2>
+            <ul className="mt-3 space-y-2.5 text-xs sm:text-sm text-ink-foreground/70">
+              {(footer.programs || []).map((p) => (
+                <li key={p.label}>
+                  <Link to={p.href} className="hover:text-gold-soft transition-colors">
+                    {p.label}
                   </Link>
                 </li>
               ))}
@@ -124,25 +129,25 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold tracking-wide text-gold-soft">Headquarters</h2>
-            <address className="mt-4 space-y-3 text-sm not-italic text-ink-foreground/70">
-              <p>RGC Headquarters</p>
+            <h2 className="text-xs sm:text-sm font-semibold tracking-wide text-gold-soft uppercase">Headquarters</h2>
+            <address className="mt-3 space-y-2.5 text-xs sm:text-sm not-italic text-ink-foreground/70">
+              <p className="font-semibold text-white/90">RGC Headquarters</p>
               <p>{contact.hqAddress}</p>
               <p>{contact.hours}</p>
               <p className="flex flex-wrap gap-x-2">
-                Contact Us on
+                Contact Us on:
                 {contact.phones.map((p) => (
                   <a
                     key={p}
                     href={`tel:${p.replace(/\s/g, "")}`}
-                    className="hover:text-gold-soft"
+                    className="hover:text-gold-soft font-medium"
                   >
-                    {p.replace("+91 ", "")}
+                    {p}
                   </a>
                 ))}
               </p>
               <p>
-                <a href={`mailto:${contact.email}`} className="break-words hover:text-gold-soft">
+                <a href={`mailto:${contact.email}`} className="break-all hover:text-gold-soft">
                   {contact.email}
                 </a>
               </p>
@@ -150,7 +155,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-ink-foreground/10 pt-6 text-center text-xs text-ink-foreground/50">
+        <p className="mt-8 sm:mt-10 border-t border-ink-foreground/10 pt-5 text-center text-[11px] sm:text-xs text-ink-foreground/50">
           {footer.copyright}
         </p>
       </div>

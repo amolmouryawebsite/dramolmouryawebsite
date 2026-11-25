@@ -6,9 +6,9 @@ import thumb from "../../../assets/images/amol-square.jpg";
 
 export default function Media() {
   return (
-    <section id="media" className="bg-background py-16 sm:py-24">
+    <section id="media" className="bg-background py-12 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <Reveal className="overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-lift sm:rounded-[2rem]">
+        <Reveal className="overflow-hidden rounded-2xl border border-border bg-card shadow-lift sm:rounded-[2rem]">
           <div className="grid gap-0 md:grid-cols-2">
             <img
               src={thumb}
@@ -16,12 +16,12 @@ export default function Media() {
               width={1024}
               height={1024}
               loading="lazy"
-              className="aspect-[4/3] sm:aspect-[16/10] w-full object-cover object-top md:aspect-auto md:h-full"
+              className="aspect-4/3 sm:aspect-16/10 w-full object-cover object-top md:aspect-auto md:h-full"
             />
-            <div className="p-6 sm:p-10">
+            <div className="p-5 sm:p-8 lg:p-10">
               <p className="eyebrow text-accent">{media.eyebrow}</p>
-              <h2 className="mt-3 text-3xl leading-tight text-ink sm:text-4xl">{media.title}</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              <h2 className="mt-2 text-2xl font-bold leading-tight text-ink sm:text-4xl">{media.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Free real estate training, market breakdowns and coaching sessions from Dr. Amol
                 Mourya's official YouTube channel.
               </p>
@@ -29,7 +29,7 @@ export default function Media() {
                 href={media.channelUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-7 w-full sm:w-auto"
+                className="mt-6 w-full sm:w-auto justify-center"
               >
                 <PlayCircle className="h-4 w-4" />
                 Find us on YouTube

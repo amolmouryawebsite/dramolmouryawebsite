@@ -2,34 +2,34 @@ import { programs as sitePrograms } from "./site";
 
 export const programsPageData = {
   hero: {
-    eyebrow: sitePrograms.eyebrow,
-    title: sitePrograms.title,
-    description: "Built around how a Money-making Real Estate Business actually operates. We fix unpredictable staff performance, and secure your profits at absolute scale."
+    eyebrow: "5 Proven Growth Programs",
+    title: "Real Estate Leadership & Growth Programs",
+    description: "Structured pathways tailored for every tier of the industry — from practical sales closing for agents and brokers, to 1-on-1 CEO coaching, whole-team training, and ₹1,500 Cr+ enterprise board consultation."
   },
   cta: {
-    title: "Ready to Scale?",
+    title: "Ready to Scale Your Deals?",
     label: sitePrograms.cta.label,
     href: sitePrograms.cta.href,
   },
   process: {
-    eyebrow: "Four Steps.",
-    title: "Our Process",
+    eyebrow: "Systematic Implementation",
+    title: "The 4-Stage Scaling Pathway",
     steps: [
       {
-        title: "Connect & Map",
-        text: "A sharp, focused call to analyze your current setup, map revenue goals, and spot immediate gaps in your Real Estate Market."
+        title: "Step 1: Choose Your Growth Stage",
+        text: "Select the program matching your revenue tier — from the 2-Month Launchpad to 100 Cr+ Enterprise Consultation."
       },
       {
-        title: "Build the Blueprint",
-        text: "You get a clear, system-driven action plan tailored exactly to your Real Estate Market and specific target territory."
+        title: "Step 2: Master High-Ticket SOPs",
+        text: "Deploy proven buyer qualification scripts, client negotiation frameworks, and structured lead acquisition."
       },
       {
-        title: "Execute & Close",
-        text: "Move from planning to active ground execution. Get practical guidance to evaluate your Real Estate market potential."
+        title: "Step 3: Install Autonomous Systems",
+        text: "Build self-operating teams and written daily frameworks so deals close predictably without founder micromanagement."
       },
       {
-        title: "Automate & Scale",
-        text: "Implement predictable office systems, automated lead marketing, and strong sales teams so your real estate business keeps growing without you chasing every single deal."
+        title: "Step 4: Achieve Market Dominance",
+        text: "Scale compounding cash flow, secure exclusive developer mandates, and establish unshakeable market authority."
       }
     ]
   },
@@ -37,23 +37,11 @@ export const programsPageData = {
     {
       ...sitePrograms.items[0], // RGC Champions Launchpad
       image: "/images/Rgc-Champions-Launchpad-Banner-1024x1024.png",
-      knowMoreUrl: "https://leadmachine.dramolmourya.com/index.php/workshop/"
+      knowMoreUrl: "https://onlineworkshop.dramolmourya.com/"
     },
     {
       ...sitePrograms.items[1], // RGC Mastermind Training
       image: "/images/photo_3_2026-05-22_14-29-22-1024x1024.jpg",
-    },
-    {
-      ...sitePrograms.items[2], // RGC CEO Coaching
-      image: "/images/photo_1_2026-05-22_14-29-22-1024x1024.jpg",
-    },
-    {
-      ...sitePrograms.items[3], // RGC System Training
-      image: "/images/Website-Box-4-1024x1024.png",
-    },
-    {
-      ...sitePrograms.items[4], // RGC System Consultation
-      image: "/images/System-Consultation-1024x1024.png",
     }
   ]
 };

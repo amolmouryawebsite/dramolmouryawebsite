@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { fetchWorkshopSchedule } from "../services/leadService";
 import { workshop } from "../data/site";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
+import { workshopSchemas } from "../data/seoSchemas";
 
 // Components
 import WorkshopHero from "../components/sections/workshop/WorkshopHero";
@@ -17,7 +18,7 @@ import WorkshopBenefits from "../components/sections/workshop/WorkshopBenefits";
 import WorkshopComparison from "../components/sections/workshop/WorkshopComparison";
 import WorkshopFAQ from "../components/sections/workshop/WorkshopFAQ";
 import WorkshopCTA from "../components/sections/workshop/WorkshopCTA";
-import WaitlistModal from "../components/sections/workshop/WaitlistModal";
+import OfflineWorkshopCTA from "../components/sections/workshop/OfflineWorkshopCTA";
 
 // Icons mapping for features
 const featureIcons = [
@@ -108,41 +109,17 @@ const faqData = [
 
 export default function Workshop() {
   const [workshopDate, setWorkshopDate] = useState(null);
+  const [offlineDate, setOfflineDate] = useState(null);
   const [workshopLocation, setWorkshopLocation] = useState('NAGPUR, MAHARASHTRA');
-  const [workshopId, setWorkshopId] = useState(null);
 
   useEffect(() => {
-    async function fetchDate() {
-      try {
-        const { data, error } = await supabase
-          .from('site_settings')
-          .select('workshop_date, workshop_location')
-          .eq('id', 1)
-          .single();
-          
-        if (error) throw error;
-        if (data) {
-          if (data.workshop_date) setWorkshopDate(data.workshop_date);
-          if (data.workshop_location) setWorkshopLocation(data.workshop_location);
-        }
-
-        const { data: wsData, error: wsError } = await supabase
-          .from('workshops')
-          .select('id, date, location')
-          .eq('is_active', true)
-          .single();
-          
-        if (wsData) {
-          if (wsData.date) setWorkshopDate(wsData.date);
-          if (wsData.location) setWorkshopLocation(wsData.location);
-          if (wsData.id) setWorkshopId(wsData.id);
-        }
-      } catch (err) {
-        console.error("Error fetching workshop date:", err);
-        setWorkshopDate("2026-08-25T18:00:00+05:30"); // Fallback
-      }
+    async function loadSchedule() {
+      const schedule = await fetchWorkshopSchedule();
+      if (schedule.workshopDate) setWorkshopDate(schedule.workshopDate);
+      if (schedule.offlineDate) setOfflineDate(schedule.offlineDate);
+      if (schedule.workshopLocation) setWorkshopLocation(schedule.workshopLocation);
     }
-    fetchDate();
+    loadSchedule();
   }, []);
 
   let formattedDate = "Loading...";
@@ -154,8 +131,8 @@ export default function Workshop() {
     const now = new Date();
     
     if (now > endDate) {
-      formattedDate = "Date to be announced";
-      formattedTime = "Time to be announced";
+      formattedDate = "Happening soon";
+      formattedTime = "Happening soon";
     } else {
       formattedDate = startDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       const startTimeStr = startDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
@@ -164,19 +141,37 @@ export default function Workshop() {
     }
   }
 
+  let formattedOfflineDate = "TBA";
+  let formattedOfflineTime = "TBA";
+
+  if (offlineDate) {
+    const startDate = new Date(offlineDate);
+    const endDate = new Date(startDate.getTime() + 3.5 * 60 * 60 * 1000);
+    formattedOfflineDate = startDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const startTimeStr = startDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const endTimeStr = endDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    formattedOfflineTime = `${startTimeStr} - ${endTimeStr} IST`;
+  }
+
   return (
     <div className="bg-white min-h-screen text-slate-900 font-sans selection:bg-blue-600/20">
-      <Helmet>
-        <title>Offline Real Estate Workshop | Dr. Amol Mourya</title>
-        <meta name="description" content="Join Dr. Amol Mourya live for a 3.5-hour offline workshop to master the 3 pillars of real estate success." />
-      </Helmet>
+      <SEO
+        title="3.5-Hour Live Real Estate Workshop | Dr. Amol Mourya"
+        description="Join Dr. Amol Mourya live for an intensive 3.5-hour workshop to master high-converting lead generation, site visits, and predictable property deal closures."
+        canonical="/workshop"
+        schema={workshopSchemas}
+      />
 
       <WorkshopHero 
         workshopLocation={workshopLocation}
         formattedDate={formattedDate}
         formattedTime={formattedTime}
         workshopDate={workshopDate}
-        onWaitlistClick={() => window.location.href = "https://leadmachine.dramolmourya.com/index.php/workshop/"}
+      />
+      
+      <OfflineWorkshopCTA 
+        formattedDate={formattedOfflineDate}
+        formattedTime={formattedOfflineTime}
       />
       
       <WorkshopFeatures workshop={workshop} featureIcons={featureIcons} />
@@ -190,8 +185,7 @@ export default function Workshop() {
       <WorkshopBenefits benefits={benefits} />
       <WorkshopComparison doNotEnroll={doNotEnroll} mustEnroll={mustEnroll} />
       <WorkshopFAQ faqData={faqData} />
-      <WorkshopCTA onWaitlistClick={() => window.location.href = "https://leadmachine.dramolmourya.com/index.php/workshop/"} />
-
+      <WorkshopCTA />
     </div>
   );
 }

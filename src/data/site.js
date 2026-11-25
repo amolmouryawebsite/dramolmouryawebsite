@@ -5,7 +5,6 @@ export const nav = [
   { label: "About", href: "/about" },
   { label: "Programs", href: "/programs" },
   { label: "Reviews", href: "/reviews" },
-  { label: "Contact us", href: "/contact" },
 ];
 
 export const hero = {
@@ -18,8 +17,8 @@ export const hero = {
   description:
     "Best Real Estate Coach in India & Asia, Helping Real Estate Agents, Builders, Developers, Investors and Entrepreneurs Build Wealth Through Real Estate.",
   primaryCta: {
-    label: "Enroll Now",
-    href: "/workshop",
+    label: "Contact Us",
+    href: "/contact",
   },
   secondaryCta: {
     label: "Watch Free Training",
@@ -99,41 +98,29 @@ export const rgc = {
 
 export const programs = {
   eyebrow: "The Pathways to Industry Dominance",
-  title: "The RGC Growth Ecosystem",
+  title: "The RGC Course Pathway",
   cta: {
-    label: "Get Started Today",
-    href: "/contact",
+    label: "Explore Courses",
+    href: "/programs",
   },
   items: [
     {
+      name: "RGC Champions Workshop",
+      who: "a Real Estate Agent, Broker, Channel Partner, Agency Owner, or Fresher (Mandatory Step 01).",
+      description:
+        "The mandatory 3-hour live online gateway. Learn buyer psychology, closing scripts, and systematic lead funnels to unlock eligibility for our advanced courses.",
+    },
+    {
       name: "RGC Champions Launchpad",
-      who: "Real Estate Brokers, Agents, Channel Partners and Freshers or Real Estate Enthusiasts.",
+      who: "a Real Estate Broker, Agent, Channel Partner, Builder, or Marketing Agency Owner.",
       description:
-        "Stop running behind single deals randomly. In this 2-month live course, you will learn exactly how to handle hard clients, close sales much faster, and build a steady monthly income.",
+        "A focused 2-month sales mastery program. Learn how to handle difficult clients, close deals faster, and install predictable monthly deal flow.",
     },
     {
-      name: "RGC Mastermind Training",
-      who: "Real Estate Marketing Agency Owners, Team Leaders and Professionals already working in Real Estate.",
+      name: "The RGC Mastermind",
+      who: "an Agency Owner, Team Leader, or Established Real Estate Firm Director.",
       description:
-        "Get full 12-month guidance to grow your business and double your profits. Learn the secret blueprints used by India's top 1% real estate companies to build a powerful brand and lead a big team.",
-    },
-    {
-      name: "RGC CEO Coaching",
-      who: "Big Builders, Property Developers, and Real Estate Company CEOs with a minimum turnover of 1 Crore+.",
-      description:
-        "A highly private, 3-4 month personal engagement with Dr. Amol Mourya, widely trusted as the Best Real Estate Coach in India and Asia. We find the gaps in your Real Estate Business and give you direct solutions to scale your empire.",
-    },
-    {
-      name: "RGC System Training",
-      who: "Established Real Estate Companies with a minimum turnover of 25 Crores+ and at least 15–20 active employees.",
-      description:
-        "We bring our training systems directly onto your office floor. We train your entire staff and set up simple daily rules (SOPs) so your property bookings increase automatically without your daily presence.",
-    },
-    {
-      name: "RGC System Consultation",
-      who: "Large Scale Developers, Corporates, and Real Estate Conglomerates with a minimum turnover of 100 Crores+.",
-      description:
-        "Built by the Best Real Estate Coach in India and Asia, exclusively for high-performing companies whose business is already going well but want to catch hidden operational gaps. We dig deep into your system to fix unpredictable staff performance, and secure your profits at absolute scale.",
+        "12 months of high-level handholding to transition into a regional market leader with autonomous sales teams and exclusive developer mandates.",
     },
   ],
 };
@@ -144,8 +131,8 @@ export const workshop = {
   description:
     "Stop working day and night with zero systems, running behind deals, and guessing your next step. Join this live online class to learn the exact step-by-step formulas that have helped over 3 Lakh property professionals grow their businesses.",
   cta: {
-    label: "Register for Workshop",
-    href: "/workshop",
+    label: "Contact Us for Workshop",
+    href: "/contact",
   },
   points: [
     {
@@ -298,11 +285,12 @@ export const contact = {
 export const footer = {
   blurb:
     "Asia's Leading Real Estate Coach helping investors build wealth through strategic real estate investments.",
-  services: [
-    "RGC Champions Launchpad",
-    "RGC Mastermind Training",
-    "RGC CEO Coaching",
-    "RGC System Training",
+  programs: [
+    { label: "RGC Champions Launchpad", href: "/programs#champions-launchpad" },
+    { label: "The RGC Mastermind", href: "/programs#rgc-mastermind" },
+    { label: "RGC CEO Coaching", href: "/programs#ceo-coaching" },
+    { label: "Corporate System Training", href: "/programs#corporate-training" },
+    { label: "RGC System Consultation", href: "/programs#system-consultation" },
   ],
   copyright: "© 2026 Dr. Amol Mourya. All rights reserved.",
 };

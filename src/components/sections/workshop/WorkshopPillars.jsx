@@ -10,7 +10,7 @@ export default function WorkshopPillars() {
           <div className="order-2 lg:order-1">
             <Reveal>
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-8">
-                Master the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">3 Pillars</span> of Real Estate Success
+                Master the <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">3 Pillars</span> of Real Estate Success
               </h2>
               <div className="w-20 h-1 bg-blue-600 rounded-full mb-8"></div>
               <p className="text-xl text-slate-700 leading-relaxed mb-6 font-medium">
@@ -26,7 +26,7 @@ export default function WorkshopPillars() {
           <div className="order-1 lg:order-2">
             <Reveal delay={0.2}>
               <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-900/10 border-4 border-white transform hover:-translate-y-2 transition-transform duration-500">
-                <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-transparent mix-blend-overlay"></div>
+                <div className="absolute inset-0 bg-linear-to-tr from-blue-600/20 to-transparent mix-blend-overlay"></div>
                 <img 
                   src="/images/infographic.jpg" 
                   alt="3 Pillars of Real Estate Success" 

@@ -10,7 +10,7 @@ export default function WorkshopBenefits({ benefits }) {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-16 md:mb-24">
           <Reveal>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-emerald-400">
               WHAT HAPPENS WHEN YOU LEARN WITH US
             </h2>
             <div className="w-24 h-1 bg-emerald-500 mx-auto rounded-full"></div>

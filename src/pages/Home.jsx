@@ -9,15 +9,18 @@ import SuccessStories from '../components/sections/home/SuccessStories'
 import Mastery from '../components/sections/home/Mastery'
 import Media from '../components/sections/home/Media'
 import FinalCta from '../components/sections/home/FinalCta'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/SEO'
+import { homeSchemas } from '../data/seoSchemas'
 
 export default function Home() {
   return (
     <main className="flex flex-col w-full">
-      <Helmet>
-        <title>Dr. Amol Mourya | Real Estate Growth Coach</title>
-        <meta name="description" content="Discover the blueprint to scale your real estate business with Dr. Amol Mourya's proven coaching strategies." />
-      </Helmet>
+      <SEO
+        title="Dr. Amol Mourya | Real Estate Growth Coach & Business Mentor"
+        description="Scale your real estate business with Dr. Amol Mourya, India's 1st PhD in Real Estate with 20+ years of experience and 3.5 Lakh+ professionals trained."
+        canonical="/"
+        schema={homeSchemas}
+      />
       <Hero />
       <PrimaryVisual />
       <Stats />

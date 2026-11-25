@@ -9,10 +9,10 @@ export default function AboutCTA() {
   const handleLinkClick = () => {
     const email = aboutCta.cta.href.replace('mailto:', '');
     if (email) {
-      navigator.clipboard.writeText(email).then(() => {
+      navigator.clipboard?.writeText(email).then(() => {
         setCopied(true);
         setTimeout(() => setCopied(false), 4000);
-      }).catch(console.error);
+      }).catch(() => {});
     }
   };
 

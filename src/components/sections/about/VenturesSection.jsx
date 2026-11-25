@@ -29,8 +29,8 @@ export default function VenturesSection() {
         {aboutFounder.images && (
           <div className="flex flex-wrap justify-center gap-6 md:gap-8">
             {aboutFounder.images.map((image, i) => (
-              <Reveal key={i} delay={300 + (i % 3) * 100} className="w-[calc(50%-12px)] md:w-[calc(33.333%-22px)] max-w-[280px]">
-                <div className="bg-primary rounded-2xl shadow-soft border border-primary/20 p-6 md:p-10 flex items-center justify-center aspect-square md:aspect-[4/3] hover:shadow-lift hover:-translate-y-1 transition-all duration-300 group cursor-pointer w-full h-full relative overflow-hidden">
+              <Reveal key={image.src || i} delay={300 + (i % 3) * 100} className="w-[calc(50%-12px)] md:w-[calc(33.333%-22px)] max-w-70">
+                <div className="bg-primary rounded-2xl shadow-soft border border-primary/20 p-6 md:p-10 flex items-center justify-center aspect-square md:aspect-4/3 hover:shadow-lift hover:-translate-y-1 transition-all duration-300 group cursor-pointer w-full h-full relative overflow-hidden">
                   <img
                     src={image.src}
                     alt={image.alt}

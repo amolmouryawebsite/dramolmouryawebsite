@@ -16,11 +16,11 @@ export default function WorkshopFAQ({ faqData }) {
 
         <div className="space-y-4">
           {faqData.map((faq, idx) => (
-            <Reveal key={idx} delay={idx * 50}>
+            <Reveal key={faq.question} delay={idx * 50}>
               <details className="group bg-slate-50 border border-slate-200 rounded-2xl [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex items-center justify-between font-bold cursor-pointer list-none text-slate-800 text-lg md:text-xl p-6 transition-colors hover:text-blue-600">
                   <span className="pr-8">{faq.question}</span>
-                  <span className="transition-transform duration-300 group-open:-rotate-180 flex-shrink-0 bg-white p-2 rounded-full shadow-sm">
+                  <span className="transition-transform duration-300 group-open:-rotate-180 shrink-0 bg-white p-2 rounded-full shadow-sm">
                     <ChevronDown className="w-6 h-6 text-blue-600" />
                   </span>
                 </summary>
