@@ -248,38 +248,38 @@ export default function AboutHero() {
         </div>
 
         {/* BOTTOM METRIC RIBBON: Seamless Anchor & Visual Bridge */}
-        <div className="mt-14 lg:mt-18 pt-8 border-t border-white/10 relative z-20">
+        <div className="mt-10 sm:mt-14 lg:mt-18 pt-8 border-t border-white/10 relative z-20">
           <Reveal delay={300}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-              <div className="flex flex-col">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4 md:gap-8">
+              <div className="flex flex-col items-center text-center md:items-start md:text-left px-2 md:px-0">
                 <span className="text-3xl sm:text-4xl lg:text-5xl font-black text-gold-gradient font-sans tracking-tight">
                   20+
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1">
+                <span className="text-[11px] sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1 max-w-[140px] md:max-w-none leading-snug">
                   Years Ground Experience
                 </span>
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col items-center text-center md:items-start md:text-left border-l border-white/10 px-2 md:px-0 md:pl-8">
                 <span className="text-3xl sm:text-4xl lg:text-5xl font-black text-gold-gradient font-sans tracking-tight">
                   3.5L+
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1">
+                <span className="text-[11px] sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1 max-w-[140px] md:max-w-none leading-snug">
                   Professionals Trained
                 </span>
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col items-center text-center md:items-start md:text-left px-2 md:px-0 md:border-l md:border-white/10 md:pl-8">
                 <span className="text-3xl sm:text-4xl lg:text-5xl font-black text-gold-gradient font-sans tracking-tight">
                   100+
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1">
+                <span className="text-[11px] sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1 max-w-[140px] md:max-w-none leading-snug">
                   CEOs Interviewed
                 </span>
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col items-center text-center md:items-start md:text-left border-l border-white/10 px-2 md:px-0 md:pl-8">
                 <span className="text-3xl sm:text-4xl lg:text-5xl font-black text-gold-gradient font-sans tracking-tight">
                   6+
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1">
+                <span className="text-[11px] sm:text-sm font-semibold text-white/70 uppercase tracking-wider mt-1 max-w-[140px] md:max-w-none leading-snug">
                   Realty Ventures Built
                 </span>
               </div>

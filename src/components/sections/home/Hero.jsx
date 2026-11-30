@@ -1,6 +1,5 @@
 import { 
   ArrowRight, 
-  PlayCircle, 
   Sparkles, 
   Award, 
   Star, 
@@ -87,7 +86,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <PlayCircle className="h-5 w-5 text-[#d8b56a]" />
+                  <Sparkles className="h-5 w-5 text-[#d8b56a]" />
                   {hero.secondaryCta.label}
                 </ButtonLink>
               </div>
@@ -251,4 +250,4 @@ export default function Hero() {
       </Container>
     </section>
   )
-}
+}

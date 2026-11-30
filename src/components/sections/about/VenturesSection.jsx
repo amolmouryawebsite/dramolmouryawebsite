@@ -3,7 +3,7 @@ import { aboutFounder } from '../../../data/about'
 
 export default function VenturesSection() {
   return (
-    <section className="py-20 md:py-32 px-6 md:px-12 bg-muted">
+    <section className="py-12 md:py-28 px-5 sm:px-6 md:px-12 bg-muted">
       <div className="max-w-4xl mx-auto text-center mb-16">
         <Reveal>
           <span className="eyebrow text-primary/60 mb-4 block">
@@ -18,7 +18,7 @@ export default function VenturesSection() {
       <div className="max-w-5xl mx-auto space-y-12 md:space-y-16">
         <Reveal delay={200}>
           <div className="bg-card p-8 md:p-12 rounded-3xl shadow-soft border border-border">
-            <div className="space-y-6 text-foreground/80 font-light leading-relaxed text-lg md:text-xl">
+            <div className="space-y-4 sm:space-y-6 text-foreground/80 font-light leading-relaxed text-sm sm:text-base md:text-xl">
               {aboutFounder.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}

@@ -3,7 +3,7 @@ import { aboutPhilosophy } from '../../../data/about'
 
 export default function PhilosophySection() {
   return (
-    <section className="py-20 md:py-32 px-6 md:px-12 bg-card border-y border-border">
+    <section className="py-12 md:py-28 px-5 sm:px-6 md:px-12 bg-card border-y border-border">
       <div className="max-w-7xl mx-auto">
         <Reveal className="mb-16 md:mb-24 text-center">
           <span className="eyebrow text-primary/60 mb-4 block">
@@ -23,7 +23,7 @@ export default function PhilosophySection() {
               <h3 className="text-xl md:text-2xl font-display font-medium text-foreground mb-4">
                 {item.title}
               </h3>
-              <p className="text-foreground/70 font-light leading-relaxed text-base md:text-lg">
+              <p className="text-foreground/70 font-light leading-relaxed text-xs sm:text-sm md:text-base">
                 {item.text}
               </p>
             </Reveal>

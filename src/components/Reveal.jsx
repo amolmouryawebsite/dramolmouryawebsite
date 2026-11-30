@@ -28,8 +28,8 @@ export function useInView(once = true) {
         }
       },
       {
-        threshold: 0.15,
-        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.01,
+        rootMargin: '0px 0px 60px 0px',
       }
     )
 

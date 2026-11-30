@@ -1,9 +1,8 @@
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from "react-router-dom";
 import { useEffect, Suspense, lazy } from "react";
 import { initAttributionTracking } from "./utils/attribution";
-import { prefetchAllRoutes } from "./utils/prefetch";
 import { HelmetProvider } from "react-helmet-async";
-
+import RgcChatWidget from "./components/RgcChatWidget";
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
@@ -58,6 +57,7 @@ function PublicLayout() {
       <Navbar />
       <Outlet />
       <Footer />
+      <RgcChatWidget />
       <FloatingWhatsApp />
     </>
   );
@@ -72,18 +72,6 @@ const LoadingFallback = () => (
 function App() {
   useEffect(() => {
     initAttributionTracking();
-
-    // Warm up and prefetch all secondary route chunks during browser idle time
-    if (typeof window !== "undefined") {
-      const runPrefetch = () => {
-        prefetchAllRoutes();
-      };
-      if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(runPrefetch, { timeout: 1500 });
-      } else {
-        setTimeout(runPrefetch, 800);
-      }
-    }
   }, []);
 
   return (

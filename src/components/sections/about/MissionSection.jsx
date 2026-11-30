@@ -4,7 +4,7 @@ import { Sparkles, Quote } from 'lucide-react'
 
 export default function MissionSection() {
   return (
-    <section id="mission" className="relative py-16 sm:py-24 md:py-28 px-5 sm:px-8 md:px-12 bg-background scroll-mt-24 overflow-hidden">
+    <section id="mission" className="relative py-12 sm:py-24 md:py-28 px-5 sm:px-8 md:px-12 bg-background scroll-mt-24 overflow-hidden">
       {/* Subtle Ambient Radial Gold Glow */}
       <div 
         aria-hidden="true" 
@@ -38,7 +38,7 @@ export default function MissionSection() {
             />
 
             {/* Mission Statement Quote */}
-            <blockquote className="text-base sm:text-xl md:text-2xl font-sans font-medium text-foreground/90 leading-relaxed mb-6">
+            <blockquote className="text-sm sm:text-lg md:text-2xl font-sans font-medium text-foreground/90 leading-relaxed mb-6">
               &ldquo;{aboutMission.intro}&rdquo;
             </blockquote>
 

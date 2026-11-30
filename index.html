@@ -7,10 +7,18 @@
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Performance: Preconnect to Font CDNs & Asynchronous Font Loading -->
+    <!-- Performance: Preconnect to Font CDNs & Asynchronous Non-Blocking Font Loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" />
+    </noscript>
 
     <title>Dr. Amol Mourya | Real Estate Growth Coach &amp; Business Mentor</title>
     <meta name="description" content="Scale your real estate business with Dr. Amol Mourya, India's 1st PhD in Real Estate with 20+ years of experience and 3.5 Lakh+ professionals trained." />
@@ -48,34 +56,44 @@
           send_page_view: true
         });
 
-        // Microsoft Clarity (Heatmaps & Screen Recordings)
-        (function(c,l,a,r,i,t,y){
-            c[a] = c[a] || function(){
-              if (!c[a].q) {
-                c[a].q = [];
-              }
-              c[a].q.push(arguments);
-            };
-            t = l.createElement(r);
-            t.async = true;
-            t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "z2ptso0d73");
+        // Load heavy session-replay trackers only in production & after page is idle
+        window.addEventListener('load', function () {
+          var loadTrackers = function () {
+            // Microsoft Clarity
+            (function(c,l,a,r,i,t,y){
+                c[a] = c[a] || function(){
+                  if (!c[a].q) c[a].q = [];
+                  c[a].q.push(arguments);
+                };
+                t = l.createElement(r);
+                t.async = true;
+                t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0];
+                y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", "z2ptso0d73");
+
+            // Contentsquare / Hotjar
+            var cs = document.createElement('script');
+            cs.defer = true;
+            cs.src = 'https://t.contentsquare.net/uxa/a37dc7e0aa6a2.js';
+            document.head.appendChild(cs);
+
+            // Smartlook
+            window.smartlook||(function(d) {
+              var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];
+              var c=d.createElement('script');o.api=[];c.async=true;c.type='text/javascript';
+              c.charset='utf-8';c.src='https://web-sdk.smartlook.com/recorder.js';h.appendChild(c);
+            })(document);
+            smartlook('init', '6b9ac3642fdb5496ec3a9796b20f86b95d7afe26', { region: 'eu' });
+          };
+
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadTrackers, { timeout: 2500 });
+          } else {
+            setTimeout(loadTrackers, 1500);
+          }
+        });
       }
-    </script>
-
-    <!-- Contentsquare / Hotjar (Session Replays & Heatmaps) -->
-    <script defer src="https://t.contentsquare.net/uxa/a37dc7e0aa6a2.js"></script>
-
-    <!-- Smartlook (Mobile Session Replays & User Funnels) -->
-    <script type="text/javascript">
-      window.smartlook||(function(d) {
-        var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];
-        var c=d.createElement('script');o.api=[];c.async=true;c.type='text/javascript';
-        c.charset='utf-8';c.src='https://web-sdk.smartlook.com/recorder.js';h.appendChild(c);
-      })(document);
-      smartlook('init', '6b9ac3642fdb5496ec3a9796b20f86b95d7afe26', { region: 'eu' });
     </script>
   </head>
   <body>

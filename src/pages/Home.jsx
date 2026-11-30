@@ -8,6 +8,7 @@ import Testimonials from '../components/sections/home/Testimonials'
 import SuccessStories from '../components/sections/home/SuccessStories'
 import Mastery from '../components/sections/home/Mastery'
 import Media from '../components/sections/home/Media'
+import Books from '../components/sections/home/Books'
 import FinalCta from '../components/sections/home/FinalCta'
 import SEO from '../components/SEO'
 import { homeSchemas } from '../data/seoSchemas'
@@ -27,6 +28,7 @@ export default function Home() {
       <Intro />
       <Workshop />
       <Programs />
+      <Books />
       <Testimonials />
       <SuccessStories />
       <Mastery />

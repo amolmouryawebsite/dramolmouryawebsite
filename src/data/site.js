@@ -21,8 +21,8 @@ export const hero = {
     href: "/contact",
   },
   secondaryCta: {
-    label: "Watch Free Training",
-    href: "https://www.youtube.com/@dramolmourya",
+    label: "Join Workshop",
+    href: "https://onlineworkshop.dramolmourya.com/",
   },
 };
 
@@ -109,18 +109,25 @@ export const programs = {
       who: "a Real Estate Agent, Broker, Channel Partner, Agency Owner, or Fresher (Mandatory Step 01).",
       description:
         "The mandatory 3-hour live online gateway. Learn buyer psychology, closing scripts, and systematic lead funnels to unlock eligibility for our advanced courses.",
+      href: "https://onlineworkshop.dramolmourya.com/",
+      ctaLabel: "Join Workshop",
+      external: true,
     },
     {
       name: "RGC Champions Launchpad",
       who: "a Real Estate Broker, Agent, Channel Partner, Builder, or Marketing Agency Owner.",
       description:
         "A focused 2-month sales mastery program. Learn how to handle difficult clients, close deals faster, and install predictable monthly deal flow.",
+      href: "/programs#champions-launchpad",
+      ctaLabel: "Explore Launchpad",
     },
     {
       name: "The RGC Mastermind",
       who: "an Agency Owner, Team Leader, or Established Real Estate Firm Director.",
       description:
         "12 months of high-level handholding to transition into a regional market leader with autonomous sales teams and exclusive developer mandates.",
+      href: "/programs#rgc-mastermind",
+      ctaLabel: "Explore Mastermind",
     },
   ],
 };
@@ -239,6 +246,37 @@ export const media = {
   eyebrow: "Get Started",
   title: "Find us on YouTube.",
   channelUrl: "https://youtube.com/@dramolmourya",
+};
+
+export const publishedBook = {
+  eyebrow: "Amazon Category Bestseller & Record Holder",
+  title: "Real Estate Game Changers",
+  subtitle: "Grow Your Real Estate Business by 5X Using Proven Systems",
+  author: "Dr. Amol Mourya",
+  description:
+    "Built from interviews with 50+ top real estate CEOs across Asia, this bestseller reveals the copyrighted and patented RGC System to scale your business by 5X.",
+  awards: [
+    "Amazon Real Estate Bestseller",
+    "Asia Book of Records",
+    "India Book of Records",
+  ],
+  editions: ["English Edition", "Hindi Edition"],
+  milestones: [
+    {
+      title: "Asia & India Book of Records",
+      text: "First book featuring 50+ top real estate CEOs (2,000+ years combined experience).",
+    },
+    {
+      title: "Amazon.in Category Bestseller",
+      text: "Both English & Hindi editions ranked as Real Estate category bestsellers.",
+    },
+    {
+      title: "Copyrighted & Patented RGC System",
+      text: "Powers RGC Champions Launchpad, training 2,00,000+ professionals across India.",
+    },
+  ],
+  amazonUrl: "https://www.amazon.in/Real-Estate-Game-Changers-Entrepreneurs/dp/B0BRBL3163",
+  flipkartUrl: "https://www.flipkart.com/search?q=Real+Estate+Game+Changers+Dr+Amol+Mourya",
 };
 
 export const finalCta = {

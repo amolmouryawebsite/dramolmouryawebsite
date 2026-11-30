@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { hero, rgc } from "../../../data/site";
 import { Reveal } from "../../Reveal";
 import editorial from "../../../assets/images/home-intro-photo.jpg";
@@ -39,17 +40,27 @@ export default function Intro() {
 
           <div className="mt-6 space-y-3 sm:mt-8">
             {rgc.pillars.map((pillar, i) => (
-              <Reveal
-                key={pillar.title}
-                delay={i * 90}
-                className="rounded-2xl border border-border bg-card p-4 shadow-soft sm:p-5"
-              >
-                <h3 className="text-sm font-semibold sm:text-base text-ink">{pillar.title}</h3>
-                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{pillar.text}</p>
+              <Reveal key={pillar.title} delay={i * 90}>
+                <a
+                  href={hero.secondaryCta.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group block rounded-2xl border border-border bg-card p-4 shadow-soft sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lift cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-sm font-semibold sm:text-base text-ink group-hover:text-accent transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-accent shrink-0">
+                      <span className="hidden sm:inline">Join Workshop</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{pillar.text}</p>
+                </a>
               </Reveal>
             ))}
           </div>
-
         </div>
       </div>
     </section>

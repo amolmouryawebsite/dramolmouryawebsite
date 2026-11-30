@@ -113,9 +113,7 @@ export default function Contact() {
           
           {/* Contact Form - Shown first on mobile (order-1), second on desktop (lg:order-2) */}
           <div className="w-full order-1 lg:order-2">
-            <Reveal delay={100}>
-              <ContactForm theme="light" source="Contact Page" />
-            </Reveal>
+            <ContactForm theme="light" source="Contact Page" />
           </div>
 
           {/* Direct Contact Info - Shown after form on mobile (order-2), first on desktop (lg:order-1) */}
